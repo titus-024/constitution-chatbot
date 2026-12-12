@@ -17,8 +17,9 @@ RUN mvn clean package -DskipTests -B
 FROM eclipse-temurin:21-jre
 WORKDIR /app
 
-# Copy the jar from the build stage
-COPY --from=build /app/target/*.jar app.jar
+# Copy the EXACT jar from the build stage to avoid the .original file issue
+COPY --from=build /app/target/constitution-chatbot-0.0.1-SNAPSHOT.jar app.jar
+
 # Copy vector store, ensuring it can be found at startup
 COPY --from=build /app/vector-store.json vector-store.json
 
@@ -26,4 +27,4 @@ COPY --from=build /app/vector-store.json vector-store.json
 ENV PORT=8080
 EXPOSE 8080
 
-ENTRYPOINT ["sh", "-c", "java -jar app.jar --server.port=${PORT}"],,,,,where am going to create this?location?
+ENTRYPOINT ["sh", "-c", "java -jar app.jar --server.port=${PORT}"]
