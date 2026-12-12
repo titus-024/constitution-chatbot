@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katiba Assistant — Constitution of Kenya</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <div class="brand">
+            <div class="logo-small">KE</div>
+            <span>Katiba AI</span>
+        </div>
+    </div>
+
+    <button class="new-chat-btn" onclick="startNewChat()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        New Chat
+    </button>
+
+    <div class="sidebar-section-title">Recent</div>
+    <div class="sidebar-history" id="history-list">
+        <!-- History injected by JS -->
+    </div>
+
+    <div class="sidebar-footer">
+        <div class="user-profile">
+            <div class="avatar-sm">A</div>
+            <span>Administrator</span>
+        </div>
+    </div>
+</aside>
+
+<main class="main-content">
+    <header class="mobile-header">
+        <div class="brand">
+            <div class="logo-small">KE</div>
+            <span>Katiba AI</span>
+        </div>
+    </header>
+
+    <div id="messages" class="chat-area">
+        <div class="welcome-screen" id="welcome-screen">
+            <div class="logo-large">KE</div>
+            <h1>Jambo! 👋 How can I help you today?</h1>
+            <p>I'm here to help you understand the Constitution of Kenya (2010). Ask me anything, and I'll point you to the exact Articles.</p>
+
+            <div class="suggestions-grid">
+                <div class="suggestion-card" data-q="What are my rights if I am arrested?">
+                    <strong>🛡️ Rights on Arrest</strong>
+                    <span>What happens if I am arrested?</span>
+                </div>
+                <div class="suggestion-card" data-q="What does the Constitution say about devolution?">
+                    <strong>🏛️ Devolution</strong>
+                    <span>How does the county system work?</span>
+                </div>
+                <div class="suggestion-card" data-q="What is the Bill of Rights?">
+                    <strong>📖 Bill of Rights</strong>
+                    <span>Explain my fundamental rights.</span>
+                </div>
+                <div class="suggestion-card" data-q="How is the President elected?">
+                    <strong>🗳️ Elections</strong>
+                    <span>What is the process for electing a President?</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="input-container">
+        <form id="chat-form" class="input-box">
+            <textarea id="user-input" placeholder="Ask a friendly question about the Constitution... 😊" rows="1"></textarea>
+            <button type="submit" id="send-btn" aria-label="Send">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+        </form>
+        <div class="footer-text">Katiba Assistant can make mistakes. Always verify with the official Constitution.</div>
+    </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
