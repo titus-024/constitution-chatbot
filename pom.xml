@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
         <version>4.1.1</version>
-        <relativePath/> <!-- lookup parent from repository -->
+        <relativePath/>
     </parent>
+
     <groupId>ke.ac.msu</groupId>
     <artifactId>constitution-chatbot</artifactId>
     <version>0.0.1-SNAPSHOT</version>
@@ -37,19 +39,19 @@
             <artifactId>spring-boot-starter-webmvc</artifactId>
         </dependency>
 
-        <!-- Groq via OpenAI-compatible API (chat) -->
+        <!-- Groq via OpenAI-compatible API (chat only) -->
         <dependency>
             <groupId>org.springframework.ai</groupId>
             <artifactId>spring-ai-starter-model-openai</artifactId>
         </dependency>
 
-        <!-- Ollama (embeddings only, runs locally) -->
+        <!-- Mistral AI (embeddings only) -->
         <dependency>
             <groupId>org.springframework.ai</groupId>
-            <artifactId>spring-ai-starter-model-ollama</artifactId>
+            <artifactId>spring-ai-starter-model-mistral-ai</artifactId>
         </dependency>
 
-        <!-- Explicit OpenAI SDK Core to fix missing OpenAIClient -->
+        <!-- OpenAI SDK Core -->
         <dependency>
             <groupId>com.openai</groupId>
             <artifactId>openai-java-core</artifactId>
@@ -62,7 +64,7 @@
             <artifactId>spring-ai-pdf-document-reader</artifactId>
         </dependency>
 
-        <!-- In-memory vector store (SimpleVectorStore) -->
+        <!-- In-memory vector store -->
         <dependency>
             <groupId>org.springframework.ai</groupId>
             <artifactId>spring-ai-vector-store</artifactId>

@@ -8,23 +8,21 @@ spring:
   ai:
     model:
       chat: openai
-      embedding: ollama
+      embedding: mistral
 
     openai:
       api-key: ${GROQ_API_KEY}
-      base-url: https://api.groq.com/openai/v1
+      base-url: https://api.groq.com/openai
       chat:
         options:
           model: openai/gpt-oss-120b
           temperature: 0.3
 
-    # Ollama is only used locally to generate the vector-store.json file.
-    # Once deployed, the app loads the saved file and doesn't need Ollama.
-    ollama:
-      base-url: http://localhost:11434
+    mistralai:
+      api-key: ${MISTRAL_API_KEY}
       embedding:
         options:
-          model: nomic-embed-text
+          model: mistral-embed
 
 app:
   constitution:
