@@ -8,21 +8,24 @@ spring:
   ai:
     model:
       chat: openai
-      embedding: mistral
+      embedding:
+        text: google-genai
 
     openai:
       api-key: ${GROQ_API_KEY}
-      base-url: https://api.groq.com/openai
+      base-url: https://api.groq.com/openai/v1
       chat:
         options:
           model: openai/gpt-oss-120b
           temperature: 0.3
 
-    mistralai:
-      api-key: ${MISTRAL_API_KEY}
-      embedding:
-        options:
-          model: mistral-embed
+    google:
+      genai:
+        embedding:
+          api-key: ${GEMINI_API_KEY}
+          text:
+            options:
+              model: gemini-embedding-001
 
 app:
   constitution:

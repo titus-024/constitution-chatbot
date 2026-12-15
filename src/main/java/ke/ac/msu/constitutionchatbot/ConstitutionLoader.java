@@ -27,10 +27,9 @@ public class ConstitutionLoader implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        // We save the file to the root directory of the project
         File vectorStoreFile = new File("vector-store.json");
 
-        // 1. If the file exists, load it instantly (Fast startup for Render)
+        // 1. If the file exists, load it instantly (fast startup on Render)
         if (vectorStoreFile.exists()) {
             System.out.println("⚡ Found saved vector store. Loading...");
             SimpleVectorStore simpleStore = (SimpleVectorStore) vectorStore;
@@ -39,7 +38,7 @@ public class ConstitutionLoader implements CommandLineRunner {
             return;
         }
 
-        // 2. If not, build it from the PDF (Happens the very first time)
+        // 2. Build it from the PDF (first run only)
         System.out.println("📖 Loading Constitution of Kenya...");
         PagePdfDocumentReader reader = new PagePdfDocumentReader(pdfResource);
         List<Document> pages = reader.get();
@@ -53,11 +52,26 @@ public class ConstitutionLoader implements CommandLineRunner {
                 .build();
 
         List<Document> chunks = splitter.apply(pages);
+        System.out.println("✅ Split into " + chunks.size() + " chunks");
 
-        vectorStore.add(chunks);
+        // 3. Embed in small batches with a delay to respect Gemini free-tier
+        //    rate limit (30,000 embedding tokens per minute).
+        int batchSize = 10;
+        for (int i = 0; i < chunks.size(); i += batchSize) {
+            int end = Math.min(i + batchSize, chunks.size());
+            List<Document> batch = chunks.subList(i, end);
+            vectorStore.add(batch);
+            System.out.println("Embedded batch " + ((i / batchSize) + 1)
+                    + " (" + batch.size() + " chunks)");
+
+            if (end < chunks.size()) {
+                Thread.sleep(5000); // 5s pause between batches
+            }
+        }
+
         System.out.println("✅ Loaded " + chunks.size() + " chunks into the vector store");
 
-        // 3. Save it to disk so we don't have to do this again
+        // 4. Save to disk so we don't have to embed again
         SimpleVectorStore simpleStore = (SimpleVectorStore) vectorStore;
         simpleStore.save(vectorStoreFile);
         System.out.println("💾 Saved vector store to " + vectorStoreFile.getAbsolutePath());
